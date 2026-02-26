@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/primevue/umd/primevue.min.js"></script>
+    <script src="https://unpkg.com/@primeuix/themes/umd/lara.js"></script>
+    <link href="https://unpkg.com/primeicons/primeicons.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <title>Álbum de figurinhas</title>
+</head>
+
+<body>
+    <div id="app">
+        <p-toast></p-toast>
+        <p-panel header="Álbum de figurinhas">            
+            <div class="container">
+                <div class="row">
+                    <p-tag>
+                        <template v-if="canBuy">
+                            <i class="pi pi-money-bill"></i>
+                            <span>${{credits}}</span>
+                        </template>
+                        <template v-else>
+                            <i class="pi pi-spinner pi-spin"></i>
+                        </template>
+                    </p-tag>                                       
+                </div>
+                <div class="sticker-container">
+                    <div v-for="sticker in stickers" :key="sticker.id">
+                        <p-image :src="sticker.bought ? sticker.url : './images/default.png'" image-class="sticker" @click.stop="buySticker(sticker.id)" v-tooltip="!sticker.bought ? 'Comprar por $10' : sticker.description"></p-image>
+                    </div>
+                </div>
+            </div>
+        </p-panel>
+        <p-panel :header="`Meu Álbum - (${totalStickers} figurinhas adquiridas | Figurinhas repetidas: ${duplicateStickers})`">
+            <div class="album-container" :class="{ 'album-completed': albumCompleted }">
+                <div v-for="sticker in album" :key="sticker.id">
+                    <div class="album-sticker">
+                        <p-card>
+                            <template #content>
+                                <p-image :src="sticker.bought ? sticker.url : './images/default.png'" image-class="album-sticker-image"></p-image>
+                            </template>                            
+                        </p-card>                        
+                        <p-card>
+                            <template #title>{{sticker.description}}</template>                        
+                        </p-card>
+                    </div>                    
+                </div>
+            </div>
+        </p-panel>
+    </div>
+
+    <script src="app.js"></script>
+    
+</body>
+
+</html>
